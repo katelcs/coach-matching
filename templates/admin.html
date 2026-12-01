@@ -395,13 +395,20 @@ async function saveAssignment(studentId, coachEmail, assignedTime, statusEl) {
     const resp = await fetch('/admin/assign', {
       method: 'POST',
       headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({student_id: studentId, coach_email: coachEmail, assigned_time: assignedTime})
+      body: JSON.stringify({student_id: parseInt(studentId, 10), coach_email: coachEmail, assigned_time: assignedTime})
     });
     const data = await resp.json();
-    statusEl.textContent = data.ok ? '✓' : '✗';
-    setTimeout(() => { statusEl.textContent = ''; }, 2000);
-  } catch {
-    statusEl.textContent = '✗';
+    if (data.ok) {
+      statusEl.textContent = '✓';
+      statusEl.style.color = 'green';
+    } else {
+      statusEl.textContent = '✗ ' + (data.error || 'error');
+      statusEl.style.color = 'red';
+    }
+    setTimeout(() => { statusEl.textContent = ''; statusEl.style.color = ''; }, 4000);
+  } catch (e) {
+    statusEl.textContent = '✗ ' + e.message;
+    statusEl.style.color = 'red';
   }
 }
 
