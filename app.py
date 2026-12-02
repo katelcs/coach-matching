@@ -151,6 +151,7 @@ TIMEZONES = [
     ("Australia/Sydney",              "UTC +10 (Sydney)"),
     ("Pacific/Noumea",               "UTC +11 (Noumea, Honiara)"),
     ("Pacific/Auckland",             "UTC +12 (Auckland, Suva)"),
+    ("Pacific/Apia",                 "UTC +13 (Apia, Nuku'alofa)"),
 ]
 
 
