@@ -149,6 +149,8 @@ TIMEZONES = [
     ("Asia/Shanghai",                 "UTC +8 (Beijing / Shanghai)"),
     ("Asia/Tokyo",                    "UTC +9 (Tokyo)"),
     ("Australia/Sydney",              "UTC +10 (Sydney)"),
+    ("Pacific/Noumea",               "UTC +11 (Noumea, Honiara)"),
+    ("Pacific/Auckland",             "UTC +12 (Auckland, Suva)"),
 ]
 
 
